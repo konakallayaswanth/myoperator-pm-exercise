@@ -1,0 +1,19 @@
+ID,Area / Funnel Stage,Claim / Question,Metric & Data Observed,Verdict / Problem Identified,Impact,Method,Confidence
+F1,VP claim: job boards,"Job boards = biggest channel, 26.9% of hires",7/26 hires = 26.9%; Referral also 7/26 = 26.9% (tied #1),Number correct; framing wrong — not a wide margin over referrals,Medium,Hired apps joined to Candidate.Source,High
+F2,VP claim: job boards,Is job-board volume valuable?,236 apps (67%) -> 3.0% hire/app; Referral 13 apps -> 53.8%; Agency 11.4%; LinkedIn 9.7%; Career Site 16.1%,Job boards flood top of funnel with low-converting volume,High,Per-source funnel,High
+F3,VP claim: job boards,Quality-of-funnel risk,10/14 withdrawals Job Board; 6/10 no-shows Job Board,Job-board candidates disengage more; wasted interviewer time,Medium,Withdrawn+NoShow x source,Medium (small n)
+F4,VP claim: offer acceptance,~72% acceptance,26/36 = 72.2%; decided-only 26/31 = 83.9%; 5 stale pendings 128-330d,72% real but conflates pending with declined; true issue = zombie offers,High,Offers.Status,High
+F5,Offer declines,Why do offers decline?,"Counter Offer x3, Location x1, Comp x1; only 2/5 below expected CTC",Declines driven by competing offers more than comp; Expected CTC noisy,Medium,Offers x Expected CTC,Medium
+F6,Pipeline hygiene,Where is funnel stuck?,"105 active apps, 100% >100d old, median 210d; 55 on Filled jobs, 4 Cancelled, 7 On Hold",Active pipeline is mostly zombies; dashboards overstate workload,High,Active x job status,High
+F7,Requisitions,Req management,11/11 open reqs past Target Close (213-589d open),Target Close unused/unenforced,Medium,Job dates vs today,High
+F8,Offer SLA,Offer decision speed,Accepted median 10d (max 20); Declined 13d; Pending 128-330d,Process works when used; stale pendings are process failure,Medium,Offered->Decision,High
+F9,Funnel shape,Overall conversion,350 -> 279 screened (80%) -> 143 int (41%) -> 50 final (14%) -> 36 offer (10.3%) -> 26 hired (7.4%),Screened->Interview is biggest filter,Medium,Stage-date counts,High
+F10,Screening speed,Time through funnel,Applied->Screened 6d median; Screened->Offered 27d median,Front of funnel fast; screen->offer month-long stretch churns candidates,Medium,Date diffs,High
+F11,DQ: duplicates,Candidates deduplicated?,"6 names x2 records (12), same city, different emails",Person counts inflated ~4%; no unique-person key,High,Name/city grouping,High
+F12,DQ: integrity,Do tables agree?,All FKs resolve; offer<->app stage consistent; no date violations,Core integrity good; numbers structurally trustworthy,Positive,FK checks,High
+F13,DQ: stale offers,Pending offers real?,4/5 have Decision On 111-315d in past; 1 none,Status not maintained; dashboards inherit error,High,Decision On vs today,High
+F14,DQ: zombie apps,Stage/Status maintained?,"105 Active apps on Filled/Cancelled/OnHold reqs, all >100d",No closure discipline; suggests missing SLA automation,High,Active x job status,High
+F15,DQ: rejection codes,Rejections well-coded?,All 200 rejected have reason; but Position Cancelled on Open (9)/Filled (7) jobs,Codes stale/contradictory,Medium,Reason x job status,High
+F16,DQ: comp data,CTC fields trustworthy?,12/36 offers >50% above expected CTC; 10/26 accepted below expected,Comp-gap analysis on this data would mislead,High,Base vs Expected CTC,High
+F17,DQ: interview feedback,Feedback complete?,138/160 completed; 100% of completed have Score+Recommendation,Feedback loop healthy; scheduling leftovers minor,Low,Completeness,High
+F18,Department load,Open req distribution,11 open reqs; Marketing 3 (budget 7); Eng 2 (budget 35),Marketing over-indexed on open reqs,Low,Depts x jobs,Medium
